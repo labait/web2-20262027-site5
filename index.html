@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forma — Studio creativo</title>
+    
+    <!-- Tailwind e font -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- GSAP e plugin -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/DrawSVGPlugin.min.js"></script>
+    
+    <style>
+        html { 
+            scroll-behavior: smooth; 
+        }
+        body { 
+            font-family: "Manrope", sans-serif; 
+        }
+        #loader { 
+            position: fixed; 
+            inset: 0; 
+            z-index: 100; 
+            background: #3048f5; 
+            color: white; 
+            display: grid; 
+            place-items: center; 
+        }
+        body.loading { 
+            overflow: hidden; 
+        }
+        .contorno { 
+            color: #f1f1f7; 
+            -webkit-text-stroke: 2px #2445e8;
+            paint-order: stroke fill;
+            letter-spacing: -0.02em; 
+            margin:0;
+        }
+        #tracciato { 
+            fill: none; 
+            stroke: #3048f5; 
+            stroke-width: 5; 
+            stroke-linecap: round;  
+        }
+        
+    </style>
+</head>
+
+<body class="loading overflow-x-clip bg-[#f3f2f9] text-[#171717]">
+    
+  <!-- LOADING -->
+  <div id="loader" role="status" aria-label="Caricamento">
+    <div class="w-64 text-center">
+      <p class="text-5xl font-extrabold tracking-tighter">FORMA®</p>
+      <p class="mt-6 text-sm">Caricamento...</p>
+    </div>
+  </div>
+    
+    <!-- MENU -->
+    <header class="fixed top-0 z-30 flex w-full items-center justify-between px-6 py-6 md:px-12">
+        <a href="#inizio" class="text-xl font-extrabold tracking-tighter">FORMA<span class="text-[#3048f5]">®</span></a>
+        <nav class="flex gap-5 text-xs font-semibold uppercase tracking-wider md:gap-8">
+            <a href="#progetti" class="hover:text-[#3048f5]">Progetti</a>
+            <a href="#studio" class="hover:text-[#3048f5]">Studio</a>
+            <a href="#contatti" class="hover:text-[#3048f5]">Contatti</a>
+        </nav>
+    </header>
+    
+    <div id="pagina" class="relative isolate overflow-clip">
+        
+        <!-- Il percorso SVG attraversa tutta la pagina -->
+        <svg class="pointer-events-none absolute inset-0 z-0 h-full w-full" viewBox="0 0 1000 3000" preserveAspectRatio="none" aria-hidden="true">
+            <path id="tracciato" d="M 850 0 C 960 220, 920 440, 660 610 S 110 960, 200 1240 S 940 1580, 820 1910 S 150 2240, 230 2550 S 650 2800, 770 3000" />
+        </svg>
+        
+        <main class="relative z-10">
+            
+            <!-- 1. HERO -->
+            <section id="inizio" class="flex min-h-screen items-center px-6 pb-20 pt-32 md:px-12">
+                <div class="mx-auto w-full max-w-7xl">
+                    <p class="mb-8 text-xs font-semibold uppercase tracking-[.2em] text-[#3048f5]">Studio indipendente · Milano / Ovunque</p>
+                    <h1 class="text-[clamp(3.8rem,11vw,10rem)] font-semibold uppercase leading-[.88] tracking-[-.09em]">
+                        <span class="hero-testo block">Diamo</span>
+                        <span class="hero-testo block md:ml-24">forma</span>
+                        <span class="hero-testo block">alle <span class="text-[#3048f5]">idee.</span></span>
+                    </h1>
+                    <div class="mt-12 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+                        <p class="max-w-sm text-base leading-relaxed text-black/60">Creiamo esperienze digitali che uniscono design, tecnologia e movimento.</p>
+                        <a href="#progetti" class="text-xs font-bold uppercase tracking-widest">Scorri per esplorare ↓</a>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- 2. PROGETTI -->
+            <section id="progetti" class="px-6 py-28 md:px-12 md:py-40">
+                <div class="mx-auto max-w-7xl">
+                    <p class="mb-6 text-xs font-bold uppercase tracking-widest text-[#3048f5]">01 — Progetti selezionati</p>
+                    <h2 class="reveal mb-14 text-[clamp(3.3rem,8vw,8rem)] font-semibold leading-[.95] tracking-tighter md:mb-20">
+                        Idee in<br><span class="contorno">movimento.</span>
+                    </h2>
+                    
+                    <div class="grid gap-12 md:grid-cols-2 md:gap-8">
+                        <a href="#contatti" class="group block">
+                            <div class="aspect-[4/3] overflow-hidden rounded-2xl bg-[#bcc3fa]">
+                                <img src="assets/coffe.jpg" alt="Progetto Materia viva" class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105">
+                            </div>
+                            <div class="mt-5 flex items-center justify-between gap-4">
+                                <div>
+                                    <h3 class="text-2xl font-semibold">Materia viva</h3>
+                                    <p class="mt-1 text-xs uppercase tracking-wider text-black/50">Identità · Web experience</p>
+                                </div>
+                                <span aria-hidden="true" class="text-2xl">↗</span>
+                            </div>
+                        </a>
+                        
+                        <a href="#contatti" class="group block md:mt-24">
+                            <div class="aspect-[4/3] overflow-hidden rounded-2xl bg-[#aeb6fa]">
+                                <img src="assets/clouds.jpg" alt="Progetto Altrove, adesso" class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105">
+                            </div>
+                            <div class="mt-5 flex items-center justify-between gap-4">
+                                <div>
+                                    <h3 class="text-2xl font-semibold">Altrove, adesso</h3>
+                                    <p class="mt-1 text-xs uppercase tracking-wider text-black/50">Art direction · Digital</p>
+                                </div>
+                                <span aria-hidden="true" class="text-2xl">↗</span>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- 3. STUDIO -->
+            <section id="studio" class="flex min-h-[85vh] items-center px-6 py-28 md:px-12">
+                <div class="mx-auto grid w-full max-w-7xl items-end gap-12 lg:grid-cols-2">
+                    <div>
+                        <p class="mb-8 text-xs font-bold uppercase tracking-widest text-[#3048f5]">02 — Il nostro approccio</p>
+                        <h2 class="reveal text-[clamp(3rem,6.5vw,7rem)] font-semibold uppercase leading-[.93] tracking-tighter">
+                            Non facciamo<br><span class="contorno">rumore.</span><br>
+                            Facciamo<br><span class="text-[#3048f5]">ricordare.</span>
+                        </h2>
+                    </div>
+                    <div class="max-w-md pb-2 text-lg leading-relaxed text-black/65">
+                        <p>Ogni progetto nasce da un'idea e diventa un'esperienza da ricordare.</p>
+                        <p class="mt-5">Uniamo strategia, immaginazione e cura dei dettagli.</p>
+                        <a href="#contatti" class="mt-8 inline-block border-b border-[#3048f5] pb-2 text-sm font-bold text-black">Parliamone ↗</a>
+                    </div>
+                </div>
+            </section>
+            
+        </main>
+        
+        <!-- 4. CONTATTI -->
+        <footer id="contatti" class="relative z-10 px-6 pb-10 pt-28 md:px-12 md:pt-40">
+            <div class="mx-auto max-w-7xl border-t border-black/20 pt-10">
+                <p class="mb-10 text-xs font-bold uppercase tracking-widest text-[#3048f5]">03 — Il prossimo movimento</p>
+                <h2 class="reveal text-[clamp(3.5rem,9vw,9rem)] font-semibold uppercase leading-[.9] tracking-tighter">
+                    Diamo forma<br>alla prossima<br><span class="text-[#3048f5]">idea.</span>
+                </h2>
+                <a href="mailto:ciao@forma.studio" class="mt-12 inline-block border-b border-[#3048f5] pb-2 font-semibold">Raccontaci il tuo progetto ↗</a>
+                <div class="mt-28 flex flex-wrap justify-between gap-4 border-t border-black/20 pt-5 text-xs text-black/50">
+                    <span>© 2026 Forma Studio</span>
+                    <span>Milano · Italia</span>
+                </div>
+            </div>
+        </footer>
+    </div>
+    
+    <script>
+        // Mostriamo un loader di tre secondi.
+        window.addEventListener("load", () => {
+            setTimeout(() => {
+                document.querySelector("#loader").remove();
+                document.body.classList.remove("loading");
+            }, 3000);
+        });
+        
+        gsap.registerPlugin(ScrollTrigger, DrawSVGPlugin);
+        
+        // Non animiamo nulla se l'utente preferisce ridurre i movimenti.
+        // if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        
+        // Animazione iniziale del titolo principale.
+        gsap.from('.hero-testo', {
+            opacity: 0, y: 60, duration: 1, stagger: 0.15, ease: 'power3.out'
+        });
+        
+        // Tutti i titoli con classe "reveal" compaiono allo scroll.
+        gsap.utils.toArray('.reveal').forEach(titolo => {
+            gsap.fromTo(titolo,
+            { opacity: 0, y: 70 },
+            {
+                opacity: 1, 
+                y: 0, 
+                duration: 1, 
+                ease: 'power3.out',
+                scrollTrigger: { 
+                    trigger: titolo, 
+                    start: 'top 85%',
+                    toggleActions: "restart reset restart reset",
+                }
+            }
+            );
+        });
+        
+        // Il tracciato si disegna e si cancella seguendo lo scroll.
+        gsap.from('#tracciato', {
+            drawSVG: 0,
+            ease: 'none',
+            scrollTrigger: {
+                trigger: '#pagina',
+                start: 'top top',
+                end: 'bottom bottom',
+                scrub: true
+            }
+        });
+        // }
+    </script>
+</body>
+</html>
